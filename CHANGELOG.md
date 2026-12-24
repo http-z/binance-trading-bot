@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - Added to support frontend port configuration - [#670](https://github.com/chrisleekr/binance-trading-bot/pull/670)
+- Enabled stop-loss by default with a maximum loss of 20%
+- Bound TradingView, Redis, Mongo Express and Dozzle ports to localhost in docker-compose files
 
 ## [0.0.99] - 2024-11-04
 

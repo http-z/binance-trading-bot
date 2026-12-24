@@ -146,7 +146,7 @@
           }
         ],
         "stopLoss": {
-          "enabled": false,
+          "enabled": true,
           "maxLossPercentage": 0.8,
           "disableBuyMinutes": 360,
           "orderType": "market"
