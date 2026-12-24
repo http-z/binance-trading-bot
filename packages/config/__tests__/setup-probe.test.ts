@@ -102,9 +102,11 @@ describe('setup readiness probe', () => {
   });
 
   it('resolves the .env.example URLs onto the host ports the local compose override publishes', () => {
-    // Deliberately a text claim about compose: the published mapping is the one fact no import can derive, and it is the half of the pair that drifted.
-    const publishedPostgres = localCompose.match(/'(?<host>\d+):5432'/)?.groups?.['host'];
-    const publishedRedis = localCompose.match(/'(?<host>\d+):6379'/)?.groups?.['host'];
+    // Deliberately a text claim about compose: the published mapping is the one fact no import can derive, and it is the half of the pair that drifted. Matching the loopback prefix also pins that neither datastore is published to the LAN.
+    const publishedPostgres = localCompose.match(/'127\.0\.0\.1:(?<host>\d+):5432'/)?.groups?.[
+      'host'
+    ];
+    const publishedRedis = localCompose.match(/'127\.0\.0\.1:(?<host>\d+):6379'/)?.groups?.['host'];
     expect(publishedPostgres).toBeDefined();
     expect(publishedRedis).toBeDefined();
 
